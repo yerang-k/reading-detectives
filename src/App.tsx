@@ -57,8 +57,8 @@ export default function App() {
   return (
     <>
       {screen}
-      <footer className="pointer-events-none fixed bottom-1 right-2 z-40 text-[10px] text-[#8A93A8]/70">
-        v1.2.0 · © 2026 예랑샘 · THE READING DETECTIVES
+      <footer className="bg-[#0B111E] px-4 pb-24 pt-2 text-center text-[10px] text-[#6E7A92] sm:pb-4">
+        v1.3.0 · © 2026 예랑샘 · THE READING DETECTIVES
       </footer>
       <BadgeToaster progressMap={inv.progressMap} />
     </>

@@ -106,7 +106,7 @@ export function ClueVaultView({
         />
       )}
       {linkToast && (
-        <div className="rd-fade-up fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[#3A4B6E] bg-[#141D31] px-4 py-3 text-sm text-[#E5DEC9] shadow-2xl">
+        <div className="rd-fade-up fixed bottom-20 left-4 right-4 z-50 rounded-xl sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm border border-[#3A4B6E] bg-[#141D31] px-4 py-3 text-sm text-[#E5DEC9] shadow-2xl">
           {linkToast}
         </div>
       )}

@@ -121,7 +121,7 @@ export function BadgeToaster({ progressMap }: { progressMap: Record<string, Stud
   if (!badge) return null;
 
   return (
-    <div key={badge.id} className="rd-fade-up fixed bottom-6 left-1/2 z-[70] flex w-[min(92vw,380px)] -translate-x-1/2 items-center gap-3 rounded-2xl border border-[#DFB968]/70 bg-[#141D31] p-4 shadow-2xl shadow-black/60">
+    <div key={badge.id} className="rd-fade-up fixed bottom-20 left-1/2 z-[70] sm:bottom-6 flex w-[min(92vw,380px)] -translate-x-1/2 items-center gap-3 rounded-2xl border border-[#DFB968]/70 bg-[#141D31] p-4 shadow-2xl shadow-black/60">
       <span className="rd-pop"><BadgeMedal icon={badge.icon} earned size="lg" /></span>
       <div>
         <p className="flex items-center gap-1 font-mono-code text-[10px] font-bold tracking-widest text-[#C8A253]">

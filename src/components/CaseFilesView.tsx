@@ -3,6 +3,8 @@ import {
   BookmarkCheck,
   BookmarkPlus,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Hourglass,
   Lock,
@@ -188,6 +190,15 @@ export function CaseFilesView({
     }
   }, [initialDocId, caseData.documents]);
 
+  const viewerRef = useRef<HTMLElement | null>(null);
+  const openDoc = (id: string, scroll = false) => {
+    setActiveDocId(id);
+    if (scroll && viewerRef.current) {
+      const top = viewerRef.current.getBoundingClientRect().top + window.scrollY - 130;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   const activeDoc: EvidenceDocument | undefined =
     caseData.documents.find((d) => d.id === activeDocId && isDocUnlocked(d, progress)) ??
     caseData.documents[0];
@@ -309,7 +320,7 @@ export function CaseFilesView({
   return (
     <div className="space-y-4">
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[#C8A253]/60 bg-[#141D31] px-4 py-3 text-sm font-medium text-[#F5E6C4] shadow-2xl">
+        <div className="fixed bottom-20 left-4 right-4 z-50 flex items-center gap-2 rounded-xl sm:bottom-5 sm:left-auto sm:right-5 border border-[#C8A253]/60 bg-[#141D31] px-4 py-3 text-sm font-medium text-[#F5E6C4] shadow-2xl">
           <BookmarkCheck className="h-4 w-4 text-[#DFB968]" />
           <span>{toastMsg}</span>
         </div>
@@ -408,7 +419,7 @@ export function CaseFilesView({
         </aside>
 
         {/* Ivory Paper Document Viewer */}
-        <section className="min-w-0 space-y-5 lg:col-span-8 xl:col-span-9">
+        <section ref={viewerRef} className="min-w-0 space-y-5 lg:col-span-8 xl:col-span-9">
           <div className="paper-sheet rounded-2xl p-5 sm:p-8">
             {/* Paper Header */}
             <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#D4C5A9] pb-4">
@@ -685,6 +696,42 @@ export function CaseFilesView({
               </button>
             </div>
           </form>
+
+          {/* 이전·다음 자료 (휴대폰에서 목록까지 다시 올라가지 않아도 되게) */}
+          {(() => {
+            const openable = caseData.documents.filter((d) => isDocUnlocked(d, progress));
+            const idx = openable.findIndex((d) => d.id === activeDoc?.id);
+            const prev = idx > 0 ? openable[idx - 1] : null;
+            const next = idx >= 0 && idx < openable.length - 1 ? openable[idx + 1] : null;
+            return (
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  disabled={!prev}
+                  onClick={() => prev && openDoc(prev.id, true)}
+                  className="flex min-h-[56px] items-center gap-2 rounded-xl border border-[#29354F] bg-[#141D31] px-3 py-2 text-left text-xs text-[#C9D1E0] transition hover:border-[#C8A253]/50 disabled:opacity-30"
+                >
+                  <ChevronLeft className="h-4 w-4 shrink-0 text-[#DFB968]" />
+                  <span className="min-w-0">
+                    <span className="block text-[10px] text-[#7F8BA3]">이전 자료</span>
+                    <span className="block truncate font-semibold">{prev ? `자료 ${prev.docNumber}. ${prev.title}` : '처음 자료예요'}</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled={!next}
+                  onClick={() => next && openDoc(next.id, true)}
+                  className="flex min-h-[56px] items-center justify-end gap-2 rounded-xl border border-[#C8A253]/40 bg-[#1A2338] px-3 py-2 text-right text-xs text-[#F2ECE0] transition hover:border-[#C8A253] disabled:opacity-30"
+                >
+                  <span className="min-w-0">
+                    <span className="block text-[10px] text-[#C8A253]">다음 자료</span>
+                    <span className="block truncate font-semibold">{next ? `자료 ${next.docNumber}. ${next.title}` : '마지막 자료예요'}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[#DFB968]" />
+                </button>
+              </div>
+            );
+          })()}
         </section>
       </div>
     </div>

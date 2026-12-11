@@ -139,14 +139,14 @@ export function CaseWorkspace({ caseData, inv, onBackArchive }: CaseWorkspacePro
             </div>
           </div>
 
-          <nav className="-mb-px flex gap-1 overflow-x-auto pb-1">
+          <nav className="-mb-px hidden gap-1 overflow-x-auto pb-1 sm:flex">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => go(tab.id)}
                   className={`inline-flex min-h-[42px] shrink-0 items-center gap-2 border-b-2 px-3.5 py-2 text-xs font-bold transition sm:px-4 sm:text-sm ${
                     active
                       ? 'border-[#DFB968] text-[#DFB968]'
@@ -177,7 +177,58 @@ export function CaseWorkspace({ caseData, inv, onBackArchive }: CaseWorkspacePro
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+      {/* 휴대폰 전용 하단 탭 */}
+      <nav
+        className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-[#C8A253]/25 bg-[#0D1424]/97 backdrop-blur sm:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        aria-label="수사 메뉴"
+      >
+        {tabs.map((tab) => {
+          const active = activeTab === tab.id;
+          const short: Record<WorkspaceTab, string> = {
+            briefing: '브리핑',
+            files: '자료',
+            vault: '단서',
+            notes: '노트',
+            verdict: '판정',
+            solution: '해설',
+          };
+          const mini =
+            tab.id === 'files'
+              ? tab.badge
+              : tab.id === 'vault'
+                ? `★${progress.foundLinkIds.length}`
+                : tab.badge === '재수사'
+                  ? '!'
+                  : null;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => go(tab.id)}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 pt-1 text-[11px] font-bold ${
+                active ? 'text-[#DFB968]' : tab.locked ? 'text-[#56627A]' : 'text-[#A9B3C7]'
+              }`}
+            >
+              {active && <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#DFB968]" />}
+              <span className="[&>svg]:h-5 [&>svg]:w-5">{tab.icon}</span>
+              <span>{short[tab.id]}</span>
+              {mini && (
+                <span
+                  className={`absolute right-1 top-1 rounded-full px-1 font-mono-code text-[9px] leading-4 ${
+                    mini === '!' ? 'bg-[#C98A2E] text-[#0B111E]' : 'bg-[#1A253D] text-[#C9D1E0]'
+                  }`}
+                >
+                  {mini}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </nav>
+
+      <main className="mx-auto max-w-6xl px-4 pb-28 pt-5 sm:px-6 sm:pb-16 sm:pt-6 lg:px-8">
         {activeTab === 'briefing' && (
           <BriefingView
             caseData={caseData}
